@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cach'muka — Maison de luxe · Lunettes, Maroquinerie, Prêt-à-porter</title>
+  <meta name="description" content="Cach'muka, maison de luxe : lunettes, maroquinerie et prêt-à-porter d'exception.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+  <link rel="stylesheet" href="css/style.css?v=6">
+</head>
+<body class="is-loading">
+
+  <!-- ============ PRELOADER ============ -->
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader__logo">
+      <span>C</span><span>A</span><span>C</span><span>H</span><span>'</span><span>M</span><span>U</span><span>K</span><span>A</span>
+    </div>
+    <div class="preloader__line"></div>
+    <div class="preloader__count"><span id="loadCount">0</span>%</div>
+  </div>
+
+  <!-- ============ CURSEUR & PROGRESSION ============ -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <div class="cursor__ring" id="cursorRing"><span class="cursor__label" id="cursorLabel"></span></div>
+    <div class="cursor__dot" id="cursorDot"></div>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="header">
+    <nav class="header__nav header__nav--left" aria-label="Collections">
+      <button class="burger" id="burger" aria-label="Ouvrir le menu"><span></span><span></span></button>
+      <a href="#collection" data-filter-link="lunettes">Lunettes</a>
+      <a href="#collection" data-filter-link="maroquinerie">Maroquinerie</a>
+      <a href="#collection" data-filter-link="pret-a-porter">Prêt-à-porter</a>
+    </nav>
+    <a href="#top" class="logo" aria-label="Cach'muka, accueil">CACH'MUKA</a>
+    <nav class="header__nav header__nav--right" aria-label="Compte">
+      <a href="#lookbook" class="hide-sm">Lookbook</a>
+      <a href="#maison" class="hide-sm">La Maison</a>
+      <button class="cart-btn magnetic" id="cartOpen" aria-label="Ouvrir le panier">
+        <span class="cart-label">Panier</span> <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Menu mobile -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#collection" data-filter-link="lunettes">Lunettes</a>
+    <a href="#collection" data-filter-link="maroquinerie">Maroquinerie</a>
+    <a href="#collection" data-filter-link="pret-a-porter">Prêt-à-porter</a>
+    <a href="#lookbook">Lookbook</a>
+    <a href="#maison">La Maison</a>
+    <a href="#newsletter">Contact</a>
+  </div>
+
+  <main id="top">
+
+    <!-- ============ HERO : la photo se referme en arche ============ -->
+    <section class="hero" id="hero">
+      <div class="hero__sticky">
+        <!-- Grandes lettres, version encre (hors de la fenêtre) -->
+        <div class="giants giants--ink" aria-hidden="true">
+          <span class="giant giant--l">CACH'</span>
+          <span class="giant giant--r">MUKA</span>
+        </div>
+
+        <div class="hero__frame" id="heroFrame">
+          <div class="hero__bg" id="heroBg"></div>
+          <div class="hero__veil" id="heroVeil"></div>
+          <!-- Mêmes lettres, version ivoire (dans la fenêtre) -->
+          <div class="giants giants--light" aria-hidden="true">
+            <span class="giant giant--l">CACH'</span>
+            <span class="giant giant--r">MUKA</span>
+          </div>
+        </div>
+
+        <div class="hero__content" id="heroContent">
+          <p class="eyebrow eyebrow--light reveal">Maison Cach'muka</p>
+          <h1 class="hero__title">
+            <span class="line"><span>L'élégance</span></span>
+            <span class="line"><span><em>a un regard.</em></span></span>
+          </h1>
+          <p class="hero__sub reveal">Lunettes, maroquinerie et prêt-à-porter, pensés comme des pièces de collection.</p>
+          <div class="hero__ctas reveal">
+            <a href="#collection" class="btn btn--light magnetic">Découvrir la collection</a>
+            <a href="#lookbook" class="link-arrow link-arrow--light">Lookbook <span>→</span></a>
+          </div>
+        </div>
+
+        <div class="hero__caption" id="heroCaption">
+          <span>Collection</span><i></i><span>Hiver 2026</span>
+        </div>
+
+        <a href="#univers-intro" class="scroll-hint" id="scrollHint" aria-label="Défiler">
+          <span>Défiler</span><i></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE (réagit à la vitesse du scroll) ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track" id="marquee">
+        <span>Lunettes</span><b>✦</b><span>Maroquinerie</span><b>✦</b><span>Prêt-à-porter</span><b>✦</b><span>Fait main</span><b>✦</b>
+        <span>Lunettes</span><b>✦</b><span>Maroquinerie</span><b>✦</b><span>Prêt-à-porter</span><b>✦</b><span>Fait main</span><b>✦</b>
+        <span>Lunettes</span><b>✦</b><span>Maroquinerie</span><b>✦</b><span>Prêt-à-porter</span><b>✦</b><span>Fait main</span><b>✦</b>
+      </div>
+    </div>
+
+    <!-- ============ UNIVERS : cartes plein écran empilées ============ -->
+    <section class="univers-intro" id="univers-intro">
+      <p class="eyebrow reveal">Trois univers</p>
+      <h2 class="section-title split">Une signature, <em>trois savoir-faire</em></h2>
+    </section>
+
+    <section class="stack" id="univers">
+      <article class="stack__card">
+        <div class="stack__inner">
+          <div class="ph ph--glasses ph--dark" data-file="images/univers-lunettes.jpg"></div>
+          <div class="stack__img" style="background-image:url('images/univers-lunettes.jpg')"></div>
+          <div class="stack__veil"></div>
+          <div class="stack__content">
+            <span class="stack__num">01 <i>/ 03</i></span>
+            <h3 class="stack__title chars">Lunettes</h3>
+            <p class="stack__text">Montures sculptées dans l'acétate et le métal précieux, verres de haute protection.</p>
+            <a href="#collection" class="btn btn--light magnetic" data-filter-link="lunettes">Découvrir</a>
+          </div>
+        </div>
+      </article>
+      <article class="stack__card">
+        <div class="stack__inner">
+          <div class="ph ph--bag ph--dark" data-file="images/univers-maroquinerie.jpg"></div>
+          <div class="stack__img" style="background-image:url('images/univers-maroquinerie.jpg'); --mpos: 70% 50%"></div>
+          <div class="stack__veil"></div>
+          <div class="stack__content">
+            <span class="stack__num">02 <i>/ 03</i></span>
+            <h3 class="stack__title chars">Maroquinerie</h3>
+            <p class="stack__text">Cuirs pleine fleur, fermoirs dorés et coutures sellier pour des sacs qui se patinent avec le temps.</p>
+            <a href="#collection" class="btn btn--light magnetic" data-filter-link="maroquinerie">Découvrir</a>
+          </div>
+        </div>
+      </article>
+      <article class="stack__card">
+        <div class="stack__inner">
+          <div class="ph ph--coat ph--dark" data-file="images/univers-pret-a-porter.jpg"></div>
+          <div class="stack__img" style="background-image:url('images/univers-pret-a-porter.jpg'); --itop: -4%; --ipos: 50% 0%; --mpos: 62% 0%"></div>
+          <div class="stack__veil"></div>
+          <div class="stack__content">
+            <span class="stack__num">03 <i>/ 03</i></span>
+            <h3 class="stack__title chars">Prêt-à-porter</h3>
+            <p class="stack__text">Cachemire, soie et laine froide, coupés pour une silhouette d'une élégance tranquille.</p>
+            <a href="#collection" class="btn btn--light magnetic" data-filter-link="pret-a-porter">Découvrir</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ MANIFESTE ============ -->
+    <section class="manifesto" id="manifestoSection">
+      <div class="bigword" aria-hidden="true"><span id="bigword">CACH'MUKA — CACH'MUKA — CACH'MUKA</span></div>
+      <p class="manifesto__text" id="manifesto">
+        Chez Cach'muka, chaque pièce naît d'un détail&nbsp;: la courbe d'une monture, le grain d'un cuir, la chute d'un cachemire. Nous créons peu, mais nous créons pour durer.
+      </p>
+    </section>
+
+    <!-- ============ COLLECTION ============ -->
+    <section class="collection" id="collection">
+      <div class="collection__head">
+        <div>
+          <p class="eyebrow reveal">La collection</p>
+          <h2 class="section-title split">Pièces <em>d'exception</em></h2>
+        </div>
+        <div class="filters reveal" role="tablist" aria-label="Filtrer les produits">
+          <button class="filter is-active" data-filter="all" role="tab">Tout</button>
+          <button class="filter" data-filter="lunettes" role="tab">Lunettes</button>
+          <button class="filter" data-filter="maroquinerie" role="tab">Maroquinerie</button>
+          <button class="filter" data-filter="pret-a-porter" role="tab">Prêt-à-porter</button>
+        </div>
+      </div>
+
+      <div class="products" id="products"><!-- généré par js/main.js --></div>
+    </section>
+
+    <!-- ============ LOOKBOOK : défilement horizontal ============ -->
+    <section class="hscroll" id="lookbook">
+      <div class="hscroll__sticky">
+        <div class="hscroll__bgword" id="lbWord" aria-hidden="true">LOOKBOOK — HIVER 2026 —</div>
+        <div class="hscroll__track" id="lbTrack">
+          <div class="lb-intro">
+            <p class="eyebrow eyebrow--light">Lookbook · Hiver 2026</p>
+            <h2 class="lb-title">L'hiver,<br><em>en lumière</em></h2>
+            <p class="lb-hint">Continuez à défiler <span>→</span></p>
+          </div>
+
+          <figure class="lb lb--1" data-cursor="Look 01">
+            <div class="lb__media"><div class="ph ph--coat ph--dark" data-file="images/lookbook-1.jpg"></div><div class="lb__img" style="background-image:url('images/lookbook-1.jpg'); --ipos: 50% 75%"></div></div>
+            <figcaption><span>01</span>Manteau Cachemire</figcaption>
+          </figure>
+          <figure class="lb lb--2" data-cursor="Look 02">
+            <div class="lb__media"><div class="ph ph--glasses ph--dark" data-file="images/lookbook-2.jpg"></div><div class="lb__img" style="background-image:url('images/lookbook-2.jpg'); --ipos: 50% 30%"></div></div>
+            <figcaption><span>02</span>Solaires Aurore</figcaption>
+          </figure>
+          <figure class="lb lb--3" data-cursor="Look 03">
+            <div class="lb__media"><div class="ph ph--bag ph--dark" data-file="images/lookbook-3.jpg"></div><div class="lb__img" style="background-image:url('images/lookbook-3.jpg')"></div></div>
+            <figcaption><span>03</span>Sac Le Muka</figcaption>
+          </figure>
+          <figure class="lb lb--4" data-cursor="Look 04">
+            <div class="lb__media"><div class="ph ph--coat ph--dark" data-file="images/lookbook-4.jpg"></div><div class="lb__img" style="background-image:url('images/lookbook-4.jpg'); --ipos: 50% 15%"></div></div>
+            <figcaption><span>04</span>Col Roulé &amp; Riviera</figcaption>
+          </figure>
+          <figure class="lb lb--5" data-cursor="Look 05">
+            <div class="lb__media"><div class="ph ph--bag ph--dark" data-file="images/lookbook-5.jpg"></div><div class="lb__img" style="background-image:url('images/lookbook-5.jpg'); --ipos: 50% 85%"></div></div>
+            <figcaption><span>05</span>Cabas Voyage</figcaption>
+          </figure>
+
+          <div class="lb-end">
+            <h3>La collection<br><em>vous attend</em></h3>
+            <a href="#collection" class="btn btn--light magnetic">Voir les pièces</a>
+          </div>
+        </div>
+        <div class="hscroll__progress"><i id="lbBar"></i></div>
+      </div>
+    </section>
+
+    <!-- ============ MAISON / SAVOIR-FAIRE ============ -->
+    <section class="maison" id="maison">
+      <div class="maison__visuals">
+        <div class="maison__img maison__img--a clip-reveal" data-speed="0.08">
+          <div class="ph ph--bag" data-file="images/atelier.jpg"></div>
+          <div class="maison__photo" style="background-image:url('images/atelier.jpg')"></div>
+        </div>
+        <div class="maison__img maison__img--b clip-reveal" data-speed="-0.2">
+          <div class="ph ph--glasses" data-file="images/detail.jpg"></div>
+          <div class="maison__photo" style="background-image:url('images/detail.jpg')"></div>
+        </div>
+        <div class="maison__badge" data-speed="0.3" aria-hidden="true">
+          <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs>
+            <text><textPath href="#circ">MAISON CACH'MUKA · FAIT MAIN · SAVOIR-FAIRE · </textPath></text></svg>
+          <span>✦</span>
+        </div>
+      </div>
+
+      <div class="maison__text">
+        <p class="eyebrow reveal">La Maison</p>
+        <h2 class="section-title split">Le luxe, <em>dans le détail</em></h2>
+        <p class="reveal">Nos montures sont façonnées dans des acétates sélectionnés, nos cuirs choisis pour leur grain et leur patine, nos mailles tissées dans les fibres les plus nobles. Chaque pièce est contrôlée à la main avant de rejoindre votre garde-robe.</p>
+
+        <ul class="pillars">
+          <li class="reveal"><span>I</span><div><h4>Matières nobles</h4><p>Acétate, cuir pleine fleur, cachemire, soie.</p></div></li>
+          <li class="reveal"><span>II</span><div><h4>Finitions main</h4><p>Coutures, polissage et assemblage minutieux.</p></div></li>
+          <li class="reveal"><span>III</span><div><h4>Pièces durables</h4><p>Des créations pensées pour traverser les saisons.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="services">
+      <div class="service reveal"><h4>Livraison offerte</h4><p>Dans un écrin signé Cach'muka</p></div>
+      <div class="service reveal"><h4>Retours sous 30 jours</h4><p>Simples et gratuits</p></div>
+      <div class="service reveal"><h4>Paiement sécurisé</h4><p>Carte, virement, paiement en 3×</p></div>
+      <div class="service reveal"><h4>Service client</h4><p>Un conseiller à votre écoute</p></div>
+    </section>
+
+    <!-- ============ NEWSLETTER ============ -->
+    <section class="newsletter" id="newsletter">
+      <div class="newsletter__ring" data-speed="0.2"></div>
+      <div class="newsletter__ring newsletter__ring--2" data-speed="-0.15"></div>
+      <p class="eyebrow eyebrow--light reveal">Le Cercle Cach'muka</p>
+      <h2 class="newsletter__title split">Avant-premières, <em>éditions limitées</em></h2>
+      <form class="newsletter__form reveal" id="newsletterForm">
+        <input type="email" placeholder="Votre adresse e-mail" required aria-label="Adresse e-mail">
+        <button type="submit" class="magnetic">S'inscrire</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer__top">
+      <a href="#top" class="logo logo--footer">CACH'MUKA</a>
+      <div class="footer__cols">
+        <div>
+          <h5>Collections</h5>
+          <a href="#collection" data-filter-link="lunettes">Lunettes</a>
+          <a href="#collection" data-filter-link="maroquinerie">Maroquinerie</a>
+          <a href="#collection" data-filter-link="pret-a-porter">Prêt-à-porter</a>
+        </div>
+        <div>
+          <h5>Maison</h5>
+          <a href="#maison">Savoir-faire</a>
+          <a href="#lookbook">Lookbook</a>
+          <a href="#newsletter">Contact</a>
+        </div>
+        <div>
+          <h5>Service</h5>
+          <a href="#">Livraison &amp; retours</a>
+          <a href="#">Guide des tailles</a>
+          <a href="#">CGV</a>
+        </div>
+        <div>
+          <h5>Suivre</h5>
+          <a href="#">Instagram</a>
+          <a href="#">TikTok</a>
+          <a href="#">Pinterest</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__giant" aria-hidden="true">CACH'MUKA</div>
+    <div class="footer__bottom">
+      <span>© 2026 Cach'muka. Tous droits réservés.</span>
+      <span>Mentions légales · Confidentialité</span>
+    </div>
+  </footer>
+
+  <!-- ============ PANIER ============ -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart" id="cart" aria-label="Panier">
+    <div class="cart__head">
+      <h3>Votre panier</h3>
+      <button class="close" id="cartClose" aria-label="Fermer le panier">✕</button>
+    </div>
+    <div class="cart__items" id="cartItems"></div>
+    <div class="cart__foot">
+      <div class="cart__total"><span>Total</span><strong id="cartTotal">0 €</strong></div>
+      <button class="btn btn--dark btn--full" id="checkout">Passer commande</button>
+      <p class="cart__note">Livraison offerte · Retours sous 30 jours</p>
+    </div>
+  </aside>
+
+  <!-- ============ APERÇU PRODUIT ============ -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalName">
+    <div class="modal__box">
+      <button class="close modal__close" id="modalClose" aria-label="Fermer">✕</button>
+      <div class="modal__media" id="modalMedia"></div>
+      <div class="modal__info">
+        <p class="eyebrow" id="modalCat"></p>
+        <h3 id="modalName"></h3>
+        <p class="modal__price" id="modalPrice"></p>
+        <p class="modal__desc" id="modalDesc"></p>
+        <div class="sizes" id="modalSizes"></div>
+        <button class="btn btn--dark btn--full" id="modalAdd">Ajouter au panier</button>
+        <ul class="modal__details" id="modalDetails"></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/main.js?v=3"></script>
+</body>
+</html>

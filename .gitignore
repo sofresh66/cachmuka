@@ -1,0 +1,7 @@
+# Réglages locaux de l'éditeur / Claude
+.claude/
+__pycache__/
+# Image source non utilisée par le site (remplacée par images/hero.jpg)
+images/Gemini_Generated_Image_*.jpeg
+Thumbs.db
+.DS_Store
